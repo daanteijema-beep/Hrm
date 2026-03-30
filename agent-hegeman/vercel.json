@@ -1,0 +1,15 @@
+{
+  "routes": [
+    { "src": "/(.*)", "dest": "/api/index" }
+  ],
+  "crons": [
+    {
+      "path": "/agents/insights",
+      "schedule": "0 8 * * 1"
+    },
+    {
+      "path": "/agents/hm-update",
+      "schedule": "0 9 * * 1"
+    }
+  ]
+}

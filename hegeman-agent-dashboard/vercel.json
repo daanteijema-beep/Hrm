@@ -1,0 +1,6 @@
+{
+  "crons": [
+    { "path": "/api/agents/insights", "schedule": "0 8 * * 1" },
+    { "path": "/api/agents/hm-update", "schedule": "0 9 * * 1" }
+  ]
+}
