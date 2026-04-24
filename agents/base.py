@@ -16,9 +16,16 @@ from typing import Any
 
 import anthropic
 
-from api.recruitee_client import RecruiteeClient
 from config.settings import settings
 from tools.recruitee_tools import RECRUITEE_TOOLS
+
+
+def _make_recruitee_client():
+    if settings.recruitee_use_mock:
+        from api.mock_client import MockRecruiteeClient
+        return MockRecruiteeClient()
+    from api.recruitee_client import RecruiteeClient
+    return RecruiteeClient()
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +50,7 @@ class BaseAgent(ABC):
 
     def __init__(self):
         self.client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
-        self.recruitee = RecruiteeClient()
+        self.recruitee = _make_recruitee_client()
         self.name = self.__class__.__name__
         self.actions_taken: list[str] = []
 

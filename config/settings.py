@@ -9,9 +9,10 @@ class Settings(BaseSettings):
     ai_max_tokens: int = Field(4096, env="AI_MAX_TOKENS")
 
     # Recruitee
-    recruitee_api_token: str = Field(..., env="RECRUITEE_API_TOKEN")
-    recruitee_company_id: str = Field(..., env="RECRUITEE_COMPANY_ID")
+    recruitee_api_token: str = Field("mock", env="RECRUITEE_API_TOKEN")
+    recruitee_company_id: str = Field("mock", env="RECRUITEE_COMPANY_ID")
     recruitee_base_url: str = "https://api.recruitee.com/c"
+    recruitee_use_mock: bool = Field(True, env="RECRUITEE_USE_MOCK")
 
     # Optionele integraties
     power_automate_webhook_url: str | None = Field(None, env="POWER_AUTOMATE_WEBHOOK_URL")

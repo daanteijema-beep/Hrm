@@ -1,0 +1,43 @@
+# Tag taxonomie — gebruikt door alle agents
+# Aanpassen naar eigen voorkeur; agents lezen dit bestand.
+
+prioriteit:
+  - prio-hoog          # Score 80-100: directe actie
+  - prio-midden        # Score 60-79: follow-up na top
+  - prio-laag          # Score 0-59:  alleen bij lege pipeline
+
+beschikbaarheid:
+  - beschikbaar-direct      # Binnen 2 weken beschikbaar
+  - beschikbaar-1maand      # 2–6 weken
+  - beschikbaar-3maand      # 6 weken – 3 maanden
+  - niet-beschikbaar        # > 3 maanden of passief
+
+sector:
+  - sector-utiliteitsbouw
+  - sector-infra
+  - sector-woningbouw
+  - sector-industrie
+  - sector-overig
+
+ervaring:
+  - junior      # 0–3 jaar
+  - medior      # 3–8 jaar
+  - senior      # 8+ jaar
+
+functie:
+  - werkvoorbereider
+  - projectleider
+  - calculator
+  - uitvoerder
+  - directievoerder
+
+bron:
+  - direct              # Eigen sollicitatie
+  - linkedin-sourcing   # Door jou gesourced
+  - eigen-netwerk       # Via netwerk/referral
+  # bureau-tags worden dynamisch aangemaakt: bureau-[naam]
+
+ai_status:
+  - ai-geanalyseerd         # Enrichment Agent heeft profiel bekeken
+  - ai-topkandidaat         # Score >= 80
+  - heractivatie-kandidaat  # Rediscovery Agent heeft gemarkeerd

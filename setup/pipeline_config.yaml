@@ -1,0 +1,49 @@
+# Recruitee Pipeline Configuratie
+# Gebruik: python main.py setup [--dry-run]
+# Dry-run (standaard): toont wat er aangemaakt ZOU worden, schrijft niets.
+
+pipeline_stages:
+  - name: "Nieuw"
+    position: 1
+    color: "#6B7280"  # grijs
+  - name: "Intake Gepland"
+    position: 2
+    color: "#3B82F6"  # blauw
+  - name: "Telefonisch Interview"
+    position: 3
+    color: "#8B5CF6"  # paars
+  - name: "Interview Op Locatie"
+    position: 4
+    color: "#F59E0B"  # oranje
+  - name: "Shortlist"
+    position: 5
+    color: "#10B981"  # groen
+  - name: "Aanbod"
+    position: 6
+    color: "#059669"  # donkergroen
+  - name: "Geplaatst"
+    position: 7
+    color: "#047857"  # donkerst groen
+  - name: "Afgewezen"
+    position: 8
+    color: "#EF4444"  # rood
+
+custom_fields:
+  - name: "ai_score"
+    type: "number"
+    description: "AI prioriteitsscore (0-100)"
+  - name: "ai_last_analyzed"
+    type: "date"
+    description: "Datum laatste AI-analyse"
+  - name: "ai_recommended_action"
+    type: "text"
+    description: "Aanbevolen actie van de Enrichment Agent"
+  - name: "beschikbaarheid_datum"
+    type: "date"
+    description: "Datum kandidaat beschikbaar"
+  - name: "salaris_indicatie"
+    type: "text"
+    description: "Salarisrange of -indicatie kandidaat"
+
+# Tags worden beheerd via config/tags.yaml
+# Dit configuratiebestand richt alleen stages en custom fields in.
